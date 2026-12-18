@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nikho Labajo Gonato's teaching e-portfolio, featuring sample lesson plans, academic work, and teaching philosophy." />
+  <title>Nikho Labajo Gonato | Teaching E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --primary: #1e4d6b;
+      --primary-dark: #15374d;
+      --accent: #d97736;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #e4e7eb;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(30, 77, 107, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--primary);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e4d6b 0%, #2a6a8e 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #c5672a;
+    }
+
+    .btn-outline {
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .avatar-box {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p + p {
+      margin-top: 0.85rem;
+    }
+
+    .quote-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 26px rgba(30, 77, 107, 0.1);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: #fdf2ea;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .work-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    @media (max-width: 720px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .avatar-box {
+        margin: 0 auto;
+        width: 140px;
+        height: 140px;
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">Nikho Gonato</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#lessons">Lesson Plans</a>
+        <a href="#projects">Academic Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">BEED Student &bull; Sto. Niño College of Ormoc</span>
+        <h1 id="page-title">Nikho Labajo Gonato</h1>
+        <p>
+          Aspiring elementary educator dedicated to turning complex lessons into clear, relatable, and learner-centered classroom experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#lessons" class="btn btn-accent">View Lesson Plans</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+      <div class="avatar-box" role="img" aria-label="Initials NG">NG</div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <p>Background, education, and approach to elementary teaching.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>My Journey</h3>
+          <p>
+            I am pursuing a <strong>Bachelor of Elementary Education (BEED)</strong> at <strong>Sto. Niño College of Ormoc</strong>, based in Ormoc City, Leyte, Philippines.
+          </p>
+          <p>
+            Before returning to college to pursue teaching, I studied Hotel and Restaurant Management and gained valuable real-world communication experience working in a call center. Those experiences strengthened my patience, adaptability, and ability to explain ideas clearly to diverse audiences.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Teaching Philosophy</h3>
+          <p>
+            I believe young learners thrive best when lessons connect directly to their everyday lives. By using relatable analogies, structured visuals, and interactive activities, I aim to build both foundational knowledge and confidence in the classroom.
+          </p>
+          <p class="quote-box">
+            “Every child learns differently—our role as educators is to make the path to understanding clear, encouraging, and meaningful.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <div class="section-header">
+        <h2>Sample Lesson Plans &amp; Materials</h2>
+        <p>Selected K–12 Banghay-Aralin, rubrics, and learner-centered classroom resources.</p>
+      </div>
+      <div class="grid">
+        <article class="work-card">
+          <div>
+            <span class="tag">Araling Panlipunan &bull; Grade 4</span>
+            <h3>Mga Hanapbuhay sa Aking Komunidad</h3>
+            <p>
+              A comprehensive lesson plan exploring community livelihoods and the value of work, paired with relatable local examples and assessment rubrics.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div>
+            <span class="tag">Filipino &bull; Grade 2</span>
+            <h3>Pormulasyong Panlipunan (F2WG-Ia-1)</h3>
+            <p>
+              Interactive Grade 2 Filipino lesson focusing on polite expressions and social formulations in everyday conversations, complete with practice activities.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div>
+            <span class="tag">Mathematics &bull; Grades 4–6</span>
+            <h3>Elementary Math Slides &amp; Drills</h3>
+            <p>
+              Structured, visual presentation slides and guided problem sets designed to break down multi-step math concepts for intermediate elementary learners.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2>Academic Projects &amp; Research</h2>
+        <p>Coursework highlights from my BEED program.</p>
+      </div>
+      <div class="grid">
+        <article class="work-card">
+          <div>
+            <span class="tag">Science, Technology &amp; Society</span>
+            <h3>GMOs in the Philippine Context</h3>
+            <p>
+              A research paper examining the agricultural, economic, and societal impacts of Genetically Modified Organisms (GMOs) in the Philippines.
+            </p>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div>
+            <span class="tag">TTL 1 &bull; EdTech</span>
+            <h3>Technology for Teaching &amp; Learning</h3>
+            <p>
+              Digital teaching aids, visual presentations, and classroom integration outputs developed for Technology for Teaching and Learning 1.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact &amp; Location</h2>
+        <p>Connect with me for academic collaboration or teaching opportunities.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-item">
+          <strong>GitHub</strong>
+          <a href="https://github.com/gonatonikho-maker" target="_blank" rel="noopener noreferrer">View my GitHub profile</a>
+        </div>
+        <div class="contact-item">
+          <strong>Location</strong>
+          <span>Ormoc City, Leyte, Philippines</span>
+        </div>
+        <div class="contact-item">
+          <strong>Institution</strong>
+          <span>Sto. Niño College of Ormoc</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Nikho Labajo Gonato &bull; BEED E-Portfolio
+  </footer>
+</body>
+</html>
